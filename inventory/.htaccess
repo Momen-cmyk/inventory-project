@@ -1,0 +1,7 @@
+Options -Indexes
+<Files "schema.sql">
+  Require all denied
+</Files>
+<Files "config.php">
+  Require all denied
+</Files>
