@@ -26,6 +26,6 @@ jobs:
             set ftp:passive-mode true;
             set net:timeout 30;
             set net:max-retries 2;
-            mirror --reverse --verbose --exclude config.php --exclude README.md ./inventory/ /htdocs/;
+            mirror --reverse --verbose --no-perms --exclude config.php --exclude README.md ./inventory/ /htdocs/;
             bye
           "
