@@ -36,3 +36,12 @@
 
 6. **Move to another hosting provider**
    Export the database from phpMyAdmin, import it into the new database, upload all application files, then update `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, and `APP_PASSWORD` in `config.php`.
+
+7. **Automatic deployment from GitHub**
+   1. In the GitHub repository, open **Settings → Secrets and variables → Actions**.
+   2. Add these three repository secrets:
+      - `FTP_SERVER`: `ftpupload.net`
+      - `FTP_USERNAME`: the InfinityFree FTP/hosting account username, for example `if0_43690455`
+      - `FTP_PASSWORD`: the InfinityFree FTP/hosting account password
+   3. Push a change to the `main` branch. GitHub Actions will upload the application files under `inventory/` to InfinityFree `htdocs`.
+   4. The workflow never uploads `inventory/config.php`, so the database host, database credentials, and app password remain on InfinityFree.
