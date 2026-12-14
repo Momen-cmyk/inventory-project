@@ -19,11 +19,10 @@ jobs:
 
       - name: Upload app files
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://$FTP_SERVER" -e "
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "ftp://ftpupload.net" -e "
             set ftp:passive-mode true;
             set net:timeout 30;
             set net:max-retries 2;

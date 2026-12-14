@@ -39,8 +39,7 @@
 
 7. **Automatic deployment from GitHub**
    1. In the GitHub repository, open **Settings → Secrets and variables → Actions**.
-   2. Add these three repository secrets:
-      - `FTP_SERVER`: `ftpupload.net`
+   2. Add these two repository secrets:
       - `FTP_USERNAME`: the InfinityFree FTP/hosting account username, for example `if0_43690455`
       - `FTP_PASSWORD`: the InfinityFree FTP/hosting account password
    3. Push a change to the `main` branch. GitHub Actions will upload the application files under `inventory/` to InfinityFree `htdocs`.
